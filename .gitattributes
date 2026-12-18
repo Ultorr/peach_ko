@@ -22,3 +22,4 @@ resources/browser-icons/** -text
 # 评审先看到源码。只影响 GitHub 展示，本地 `git diff` 照常显示，dist 与源码不一致时仍看得见。
 web/dist/** linguist-generated=true
 web/vendor/** linguist-generated=true
+scripts/Peach-KO.cmd text eol=crlf

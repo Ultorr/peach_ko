@@ -1,6 +1,7 @@
 ﻿param(
     [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\dist\Peach'),
     [switch]$Standalone,
+    [switch]$KoreanTray,
     # 在独立目录包之上再编一个 Inno Setup 安装包，放在输出目录的上一层。
     [switch]$Installer,
     [string]$CloudflaredPath = '',
@@ -12,6 +13,12 @@
 
 $ErrorActionPreference = 'Stop'
 if ($Installer) { $Standalone = $true }
+if ($KoreanTray) {
+    if ($Standalone) { throw 'Use -KoreanTray separately from -Standalone and -Installer.' }
+    if (-not $PSBoundParameters.ContainsKey('OutputDirectory')) {
+        $OutputDirectory = 'dist\ko-tray\Peach'
+    }
+}
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 $Python = Join-Path $ProjectRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $Python)) {
@@ -22,6 +29,14 @@ $OutputPath = if ([System.IO.Path]::IsPathRooted($OutputDirectory)) {
     [System.IO.Path]::GetFullPath($OutputDirectory)
 } else {
     [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot $OutputDirectory))
+}
+
+# PyInstaller --noconfirm replaces the entire onedir target, always named Peach.
+if ($KoreanTray) {
+    if ((Split-Path -Leaf $OutputPath) -ne 'Peach') { throw 'OutputDirectory must end in Peach.' }
+    if (Test-Path -LiteralPath $OutputPath) {
+        throw 'Use a new output directory. Move the previous build aside first.'
+    }
 }
 
 if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) {
@@ -92,7 +107,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Sentry reporting config is missing or invalid.
 $BuildMode = @('--onefile')
 $BuildDestination = $OutputPath
 # 独立包用 onedir：托盘会自启动子服务进程，onefile 下每起一个进程都要把整包重新解到临时目录。
-if ($Standalone) {
+if ($Standalone -or $KoreanTray) {
     $BuildMode = @('--onedir', '--add-data', "$(Join-Path $PSScriptRoot 'standalone.txt');.")
     $BuildDestination = Split-Path -Parent $OutputPath
 }
@@ -165,6 +180,15 @@ foreach ($ResourceEntry in $ResourceEntries) {
     --add-data "${SentryConfigPath};." `
     (Join-Path $ProjectRoot 'scripts\build_app_entry.py')
 if ($LASTEXITCODE -ne 0) { throw 'Peach build failed.' }
+if ($KoreanTray) {
+    foreach ($file in @('Peach.exe', '_internal\standalone.txt', '_internal\web\dist\peach-app.js')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $OutputPath $file) -PathType Leaf)) {
+            throw "Incomplete tray build, missing $file"
+        }
+    }
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Peach-KO.cmd') -Destination $OutputPath
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'LICENSE') -Destination (Join-Path $OutputPath 'LICENSE.txt')
+}
 if ($Standalone) {
     # OpenCV processes images and ONNX models. Video reads use the separately shipped FFmpeg tools.
     $OpenCvDirectory = Join-Path $OutputPath '_internal\cv2'
