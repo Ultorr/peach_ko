@@ -293,7 +293,8 @@ function VideoCard({ item, variant, layout, selected, selectMode, seekSeconds, h
         : <ArtSlot artwork={artwork} identity={`${identity}#${attempt}`} relayout={(root) => relayoutCovers(root, size)}
           onFailed={onFailed} />}
       <div data-media-badge="" dangerouslySetInnerHTML={{ __html: helpers.badgeHtml(item.location || '', item.cost || '') }} />
-      <span data-media-check=""><Icon name="check" /></span>
+      <button type="button" role="checkbox" aria-checked={selected} aria-label={t('catalog:catalogList.selectRow', { name: shownName })}
+        data-media-check="" onClick={event => { event.stopPropagation(); actions.toggleSelection(item.id, event.shiftKey) }}><Icon name="check" /></button>
       <span data-media-trash-mark=""><Icon name="trash" /><b>{t('shell:shared.trash')}</b></span>
       {parts && !editions ? <span data-media-group="">{t('shell:mediaCard.partCount', { count: Number(parts.count) })}</span> : null}
       {editions
@@ -337,7 +338,7 @@ function VideoCard({ item, variant, layout, selected, selectMode, seekSeconds, h
   );
 
   return (
-    <article ref={attach} data-media-card="" data-id={item.id} data-variant={variant}
+    <article ref={attach} data-media-card="" data-id={item.id} data-medium={item.medium || 'video'} data-variant={variant}
       data-guide-video={item.location !== 'online' && !String(item.name || '').toLowerCase().endsWith('.iso') ? '' : undefined}
       data-watch-later={later ? '' : undefined} data-library={library}
       data-jav-item={item.is_jav ? '' : undefined}

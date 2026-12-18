@@ -238,7 +238,9 @@
     "disconnect": "移除 API Key",
     "saved": "AI 服务设置已保存",
     "modelListed": "已读取模型 {{model}}。",
-    "recheck": "重新检查模型"
+    "recheck": "重新检查模型",
+    "apiKeyLabel": "API 密钥",
+    "tokenMetric": "令牌"
   },
   "seedSharing": {
     "title": "公开资料共建",
@@ -1076,6 +1078,11 @@
     "waiting": "等待发送",
     "waitingData": "等待数据",
     "waitingDataHelp": "等待可分析的馆藏或偏好数据。"
+  },
+  "mediaSourceNames": {
+    "local": "本地磁盘",
+    "guangya": "光鸭云盘",
+    "mounted": "其他已挂载网盘"
   },
   "mediaLibraries": {
     "addAnother": "添加另一目录",

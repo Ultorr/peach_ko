@@ -18,13 +18,30 @@ import type { ReviewCandidate, ReviewRow } from './review';
 import { pendingGenres, recordGenre, reloadReview } from './review';
 import { ComparisonText } from './comparison-text';
 import { composingKey } from '../components/ime';
-import { t } from '../../i18n';
+import { tagLabel } from '../../core/tags';
+import { interfaceLanguage, t } from '../../i18n';
+import sourceEvidenceKorean from '../../../../resources/review-source-ko.json';
+function EvidenceText({ field, value, reference }: { field: string; value: string; reference: string }) {
+  // ponytail: 人工译表只覆盖已核对的原文；新片名扩充译表，未收录值保留原文，不猜译。
+  const translations: Record<string, string> | undefined = field === 'title' || field === 'original_title'
+    ? sourceEvidenceKorean.title : field === 'director' ? sourceEvidenceKorean.director
+      : field === 'label' ? sourceEvidenceKorean.label : undefined;
+  const translated = interfaceLanguage === 'ko' && translations && Object.hasOwn(translations, value)
+    ? translations[value] : undefined;
+  const original = <ComparisonText field={field} value={value} reference={reference} />;
+  return translated ? <div className="flex min-w-0 flex-col gap-1" data-review-translated-evidence={field}>
+    <p lang="ko" className="break-keep">{translated}</p>
+    <p className="text-caption-1-regular text-text-secondary">
+      <span>{t('manage:reviewCandidate.sourceOriginal')}: </span>{original}
+    </p>
+  </div> : original;
+}
 import { Note } from '../components/note';
 
 /** 候选顺带交回来的那些字段在界面上叫什么。表里没有的按原名显示。 */
 const EVIDENCE_LABELS: Record<string, string> = {
   title: t('manage:shared.title'), original_title: t('manage:reviewCandidate.originalTitle'), runtime: t('manage:reviewCandidate.sourceRuntime'), director: t('manage:reviewCandidate.director'),
-  label: 'Label', poster_url: t('manage:reviewCandidate.poster'), cover_url: t('manage:shared.cover'), screenshot_urls: t('manage:reviewCandidate.screenshots'),
+  label: t('manage:reviewCandidate.label'), poster_url: t('manage:reviewCandidate.poster'), cover_url: t('manage:shared.cover'), screenshot_urls: t('manage:reviewCandidate.screenshots'),
   trailer_url: t('manage:reviewCandidate.trailer'),
 };
 
@@ -36,7 +53,7 @@ export function GenreTagList({ tags }: { tags: string[] }) {
   if (!tags.length) return null;
   return (
     <datalist id={GENRE_TAGS_ID}>
-      {tags.map((tag) => <option key={tag} value={tag} />)}
+      {tags.map((tag) => <option key={tag} value={tagLabel(tag)} />)}
     </datalist>
   );
 }
@@ -64,7 +81,7 @@ function CandidateEvidence({ candidate, row }: { candidate: ReviewCandidate; row
                 {EVIDENCE_LABELS[field] || field}
               </dt>
               <dd className="min-w-0 text-body-2-regular break-words text-text-primary">
-                <ComparisonText value={codedText(item, 'display_value')}
+                <EvidenceText field={field} value={codedText(item, 'display_value')}
                   reference={field === row.field && row.current_value
                     ? row.current_value
                     : codedText(row.candidates?.find(peer => peer.candidate_key !== candidate.candidate_key
@@ -88,10 +105,12 @@ function candidateHeading(candidate: ReviewCandidate) {
   return `${candidate.source || t('manage:reviewQueue.unspecifiedSource')}${candidate.official ? ` · ${t('manage:reviewCandidate.officialFirst')}` : ''}${id ? ` · ID ${id}` : ''}`;
 }
 
-function CandidateValue({ candidate, reference }: { candidate: ReviewCandidate; reference?: string }) {
+function CandidateValue({ candidate, reference, field }: {
+  readonly candidate: ReviewCandidate; readonly reference?: string; readonly field?: string;
+}) {
   return <span className="flex min-w-0 flex-col gap-2 whitespace-normal wrap-anywhere">
     <span className="text-body-regular text-text-primary">
-      <ComparisonText value={candidate.display_value || ''} reference={reference} />
+      <ComparisonText field={field} value={candidate.display_value || ''} reference={reference} />
     </span>
     {serverLabelList(candidate.warnings, candidate.warning_codes, candidate.warning_params).map(warning => (
       <span key={warning} className="text-body-2-regular text-status-yellow-text">{warning}</span>
@@ -117,7 +136,7 @@ export function CandidateChoices(
       <div className="flex min-w-0 flex-col gap-2">
         <div className="flex min-w-0 flex-col gap-2 rounded-2lg bg-background-primary-default px-4 py-3">
           <p className="text-body-medium text-text-primary">{candidateHeading(candidates[0]!)}</p>
-          <CandidateValue candidate={candidates[0]!} reference={row.current_value || undefined} />
+          <CandidateValue field={row.field} candidate={candidates[0]!} reference={row.current_value || undefined} />
         </div>
         <CandidateEvidence candidate={candidates[0]!} row={row} />
       </div>
@@ -131,7 +150,7 @@ export function CandidateChoices(
         <div key={candidate.candidate_key} className="flex min-w-0 flex-col gap-1">
           <RadioCard value={candidate.candidate_key} className="relative items-start"
             title={<span title={candidateHeading(candidate)}>{candidateHeading(candidate)}</span>}
-            description={<CandidateValue candidate={candidate}
+            description={<CandidateValue field={row.field} candidate={candidate}
               reference={row.current_value || candidates.find(peer => peer.candidate_key !== candidate.candidate_key)?.display_value} />} />
           <CandidateEvidence candidate={candidate} row={row} />
         </div>
@@ -153,7 +172,7 @@ function GenreRow(
     mutationFn: (tag: string) => recordGenre(genre, tag),
     onSuccess: async (result, tag) => {
       if (!result.ok) { setProblem(result.error || t('manage:reviewCandidate.mapRejected')); return }
-      toast(tag ? t('manage:reviewCandidate.mapped', { genre, tag }) : t('manage:reviewCandidate.markedNonContent', { genre }));
+      toast(tag ? t('manage:reviewCandidate.mapped', { genre, tag: tagLabel(tag) }) : t('manage:reviewCandidate.markedNonContent', { genre }));
       await reloadReview();
     },
     onError: (cause) => setProblem(errorMessage(cause)),
@@ -162,7 +181,8 @@ function GenreRow(
     const tag = draft.trim();
     if (!tag) { setProblem(t('manage:reviewCandidate.tagRequired')); return }
     setProblem('');
-    record.mutate(tag);
+    // ponytail: 显示译名，提交已有标签的原键；自由输入的新标签仍原样保留。
+    record.mutate(tags.find(candidate => candidate === tag) || tags.find(candidate => tagLabel(candidate) === tag) || tag);
   };
   return (
     <div className="flex flex-wrap items-center gap-2">

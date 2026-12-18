@@ -1116,5 +1116,25 @@
   "bulkAction": {
     "canUndo": "完成后可在结果提示中撤销。",
     "cannotUndo": "不能撤销。"
+  },
+  "bulkRating": {
+    "title": "批量设置评分",
+    "description": "将评分应用于选中的 {{count, number}} 项中的视频，覆盖现有评分。",
+    "legend": "选择评分",
+    "stars": "{{count, number}} 星",
+    "clear": "清除评分",
+    "apply": "应用评分",
+    "choose": "请选择评分。",
+    "progressLabel": "评分保存进度",
+    "progress": "已保存 {{done, number}} / {{total, number}} 项。保存完成前请保持此页打开。",
+    "skipped": "已跳过 {{count, number}} 个非视频项。",
+    "failed": "已保存 {{done, number}} 项，剩余 {{remaining, number}} 项。{{error}} 再次应用可继续。",
+    "finished": "已完成 {{count, number}} 个视频的评分。",
+    "partial": "已完成部分评分：{{count, number}} 个视频。",
+    "chooseFolder": "请先选择文件夹。",
+    "folderChanged": "文件夹列表已更改，请重新选择。",
+    "invalidScore": "请选择 1–5 星或清除评分。",
+    "selectFolder": "选择文件夹内所有视频",
+    "emptyFolder": "此文件夹没有可选择的视频。"
   }
 }

@@ -100,7 +100,7 @@ export function AIUsageDashboard({ active, available, accessRestricted, provider
         <UsageServicePicker label={copy('service')} providers={groups} value={scope} onChange={setScope} disabled={!available} />
         <Select size="sm" aria-label={copy('metric')} selectedKey={metric} isDisabled={!available}
           onSelectionChange={key => { if (key) setMetric(String(key)); }}>
-          <SelectItem id="tokens">Token</SelectItem>
+          <SelectItem id="tokens">{t('settings:aiLibrary.tokenMetric')}</SelectItem>
           <SelectItem id="requests">{copy('requestSeries')}</SelectItem>
         </Select>
       </div>

@@ -1,1 +1,123 @@
-{}
+{
+  "configurationSections": {
+    "diagnostics": "시스템 진단",
+    "downloads": "다운로드 경로",
+    "feeds": "소스 및 구독",
+    "library": "라이브러리 및 가져오기",
+    "maintenance": "앱 및 유지 관리",
+    "network": "네트워크 및 접속",
+    "ai": "AI 연결"
+  },
+  "durationFilter": {
+    "maximum": "최대 재생 시간(분)",
+    "minimum": "최소 재생 시간(분)",
+    "noLimit": "제한 없음",
+    "minutes_one": "{{count, number}}분",
+    "minutes_other": "{{count, number}}분",
+    "invalid": "재생 시간은 0 이상의 숫자로 입력하세요. 최댓값은 0보다 커야 합니다.",
+    "maximumLabel": "최대(분)",
+    "minimumLabel": "최소(분)",
+    "range": "재생 시간 범위(분)"
+  },
+  "favoritesTabs": {
+    "agencies": "소속사",
+    "creators": "크리에이터",
+    "savedFilters": "저장한 필터",
+    "series": "시리즈",
+    "studios": "제작사 및 레이블"
+  },
+  "followTabs": {
+    "follows": "팔로우 목록",
+    "manageTags": "태그 관리",
+    "newFollow": "팔로우 추가"
+  },
+  "javTabs": {
+    "collection": "컬렉션",
+    "discover": "탐색",
+    "newReleases": "신작",
+    "wanted": "위시리스트",
+    "online": "온라인 카탈로그"
+  },
+  "manage": {
+    "activity": "작업 센터",
+    "cleanup": "데이터 관리",
+    "configuration": "Peach 설정",
+    "quality": "고화질 버전",
+    "review": "수동 검토",
+    "stats": "통계",
+    "subscriptions": "팔로우 관리",
+    "taste": "취향",
+    "trash": "휴지통"
+  },
+  "navigationGroups": {
+    "favorites": "내 즐겨찾기",
+    "jav": "JAV 섹션",
+    "preferences": "개인 설정",
+    "review": "검토 분류",
+    "sidebar": "사이드바",
+    "tagVocabulary": "태그 목록"
+  },
+  "pageTitle": {
+    "portrait": "세로 화면",
+    "search": "{{term}} 검색"
+  },
+  "preferenceSections": {
+    "appearance": "화면 및 탐색",
+    "content": "콘텐츠 표시",
+    "jav": "JAV 및 신작",
+    "playback": "탐색 및 재생",
+    "search": "검색 및 추천"
+  },
+  "reviewCategories": {
+    "actressAvatars": "배우 프로필 사진",
+    "codeDirectories": "품번 폴더 확인 필요",
+    "creatorTags": "크리에이터 태그",
+    "endCardEvidence": "엔딩 크레딧/출처 증거",
+    "fc2CommentFlags": "FC2 댓글 표시",
+    "fc2SimilarCodes": "FC2 품번 간 유사 항목",
+    "labelLogos": "스튜디오 로고",
+    "metadataFields": "메타데이터 필드",
+    "westernIdentities": "서양 인물 연결"
+  },
+  "shared": {
+    "all": "전체"
+  },
+  "sidebar": {
+    "flagged": "표시한 항목",
+    "following": "팔로우",
+    "home": "홈",
+    "immerse": "몰입 모드",
+    "jav": "JAV",
+    "manage": "관리",
+    "performers": "아티스트",
+    "playlists": "재생목록",
+    "studios": "스튜디오",
+    "tags": "태그"
+  },
+  "sidebarFilters": {
+    "collapseGroup": "{{title}} 접기",
+    "contentTags": "콘텐츠 태그",
+    "duration": "재생 시간",
+    "expandGroup": "{{title}} 모두 펼치기",
+    "followingTags": "팔로우 태그",
+    "orientation": "화면 방향",
+    "region": "제작 지역",
+    "releaseYear": "출시 연도",
+    "storage": "소스",
+    "videoProperties": "영상 속성"
+  },
+  "sidebarReorder": {
+    "canceled": "정렬 취소됨",
+    "moved": "{{label}}, {{position}} 항목으로 이동되었습니다.",
+    "unchanged": "순서는 변함이 없습니다"
+  },
+  "tagTabs": {
+    "online": "온라인",
+    "localLabel": "로컬"
+  },
+  "sidebarWidth": {
+    "label": "사이드바 너비 조절. 두 번 클릭하거나 Enter 키를 누르면 초기화됩니다.",
+    "pixels": "{{count}}px",
+    "resetHint": "두 번 클릭하여 초기화"
+  }
+}

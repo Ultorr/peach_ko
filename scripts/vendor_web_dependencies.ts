@@ -53,7 +53,7 @@ const videoEntries = [
   "video-player.js", "media/hlsjs-video.js", "media/dash-video.js", "ui/container.js", "ui/play-button.js",
   "ui/mute-button.js", "ui/fullscreen-button.js", "ui/pip-button.js", "ui/time-slider.js",
   "ui/volume-slider.js", "ui/slider-track.js", "ui/slider-fill.js", "ui/slider-buffer.js",
-  "ui/slider-thumb.js", "ui/slider-value.js", "i18n.js", "locales/zh-CN.js",
+  "ui/slider-thumb.js", "ui/slider-value.js", "i18n.js", "locales/zh-CN.js", "locales/ko.js",
 ];
 const videoFiles = new Set();
 const visitVideoModule = (name) => {

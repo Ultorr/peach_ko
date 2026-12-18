@@ -399,7 +399,7 @@ function OpenAIMethods({ api, oauth, readOnly, active, saved, refresh }: {
   if (!oauth) return <ProviderForm value={api} active={active} saved={saved} readOnly={readOnly} />;
   return <Tabs selectedKey={method} onSelectionChange={key => setMethod(String(key))}>
     <SegmentedTabList aria-label={t('settings:aiLibrary.connectionMethod')} className={cx(SEGMENTED_TRACK, 'mt-3')}>
-      <Tab id="key" className={SEGMENT}>API Key</Tab>
+      <Tab id="key" className={SEGMENT}>{t('settings:aiLibrary.apiKeyLabel')}</Tab>
       <Tab id="oauth" className={SEGMENT}>
         <span data-copy-key="settings.aiLibrary.oauthTitle">{t('settings:aiLibrary.oauthTitle')}</span>
       </Tab>
@@ -655,7 +655,7 @@ function ProviderForm({ value, active, saved, cancel, readOnly = false, connecti
             onChange={text => { setBaseDraft(text); setModeDraft('custom'); resetTarget(); }} />
         <Help><span data-copy-key="settings.aiLibrary.endpointHelp">{t('settings:aiLibrary.endpointHelp')}</span></Help>
       </> : null}
-      <Input label="API Key" value={key} type="password" maxLength={2048}
+      <Input label={t('settings:aiLibrary.apiKeyLabel')} value={key} type="password" maxLength={2048}
         onChange={text => { setBaseDraft(base); setKey(text); resetModel(); }} autoComplete="new-password" isDisabled={busy}
         placeholder={needsKey ? t('settings:aiLibrary.endpointKey') : value.configured ? t('settings:shared.savedLeaveBlank') : undefined}
         hint={t(mode === 'magpie' ? 'settings:aiLibrary.magpieKeyHelp' : 'settings:aiLibrary.keyPrivacy')} />

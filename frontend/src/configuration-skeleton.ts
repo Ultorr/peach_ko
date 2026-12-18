@@ -479,7 +479,7 @@ export function aiConnectionsSkeleton(): string {
   const api = ['Claude', 'OpenAI', 'DeepSeek', 'OpenCode'].map(label => section(label,
     (label === 'OpenAI' ? `<div class="mt-3">${block('12em', '36px')}</div>` : '') +
     stack(help(text('12em')) + selectField(t('settings:aiLibrary.endpointMode'))
-      + inputField('API Key') + selectField(t('settings:aiLibrary.model'))),
+      + inputField(t('settings:aiLibrary.apiKeyLabel')) + selectField(t('settings:aiLibrary.model'))),
     button(t('settings:aiLibrary.verify'), 'secondary', 'small') + button(t('settings:shared.saveSettings'), 'primary', 'small'),
     { mark: true }));
   const prompts = t('settings:aiLibrary.prompts.title');

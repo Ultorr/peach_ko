@@ -1,4 +1,7 @@
 {
+  "bulkRating": {
+    "action": "Set rating"
+  },
   "amaneRuntime": {
     "builtInSites": "Built-in sites",
     "checkUpstream": "Check upstream",
@@ -67,9 +70,8 @@
     "videoGone": "Video no longer exists"
   },
   "backgroundIssues": {
-    "loadFailed": "Couldn't load background service issues",
-    "detectedAt": "Detected {{time}}",
     "loadFailed": "Couldn't check for background issues",
+    "detectedAt": "Detected {{time}}",
     "retryFailed": "{{moment}}\nCouldn't retry: {{error}}",
     "since": "Since {{time}}",
     "title": "Needs attention"
@@ -600,7 +602,9 @@
     "trailer": "Trailer",
     "unmappedGenres": "Unmapped genres",
     "unmappedGenresCount_one": "Unmapped genres · {{count, number}}",
-    "unmappedGenresCount_other": "Unmapped genres · {{count, number}}"
+    "unmappedGenresCount_other": "Unmapped genres · {{count, number}}",
+    "label": "Label",
+    "sourceOriginal": "Original"
   },
   "reviewCard": {
     "candidateSources": "Candidate sources",

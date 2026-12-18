@@ -114,14 +114,14 @@ describe('每种语境的键', () => {
   it('从左到右的顺序，「取消」总在最后，危险操作只有移出与彻底删除', () => {
     const shape = (context: Parameters<typeof batchActions>[0], dismissed = false) =>
       batchActions(context, dismissed).map((action) => `${action.label}${action.danger ? '!' : ''}`);
-    expect(shape('catalog')).toEqual(['喜欢', '看过', '稍后看', '判定产地', '移入回收站!', '取消']);
+    expect(shape('catalog')).toEqual(['设置评分', '喜欢', '看过', '稍后看', '判定产地', '移入回收站!', '取消']);
     expect(shape('trash')).toEqual(['还原', '彻底删除!', '取消']);
     expect(shape('junk')).toEqual(['不是垃圾', '移入回收站!', '取消']);
     expect(shape('junk', true)).toEqual(['重新判断', '移入回收站!', '取消']);
     expect(shape('follow')).toEqual(['保存到数据库', '标记已看', '忽略', '取消']);
   });
 
-  it('每颗写数据的键都声明了确认文案与撤销方式，撤不回的只有彻底删除、保存到数据库与判定产地', () => {
+  it('每颗写数据的键都声明了确认文案与撤销方式，撤不回的只有彻底删除、保存到数据库、批量评分与判定产地', () => {
     const contexts = [['catalog'], ['trash'], ['junk'], ['junk', true], ['follow']] as const;
     const writes = contexts.flatMap(([context, dismissed]) => batchActions(context, dismissed).filter((action) => action.group !== 'clear'));
     for (const action of writes) {
@@ -130,7 +130,7 @@ describe('每种语境的键', () => {
       expect(action.confirm!.body(3), action.operation).toMatch(/3/);
     }
     expect(writes.filter((action) => action.reversal === 'irreversible').map((action) => action.operation).sort())
-      .toEqual(['delete', 'region', 'save']);
+      .toEqual(['delete', 'rating', 'region', 'save']);
     expect(() => assertBulkAction({ key: 'missing', confirm: () => ({ title: '', body: '' }) })).toThrow(/how to undo/);
     expect(() => assertBulkAction({ key: 'missing', reversal: 'undo' })).toThrow(/confirmation/);
   });
@@ -176,7 +176,7 @@ describe('浮条', () => {
     await render({ count: 2, context: 'catalog', junkDismissed: false });
     const keys = [...root.querySelectorAll<HTMLButtonElement>('[data-selection-dock] button')];
     expect(keys.map((key) => key.querySelector('use')?.getAttribute('href')))
-      .toEqual(['#i-thumbs-up', '#i-eye', '#i-bookmark-plus', '#i-globe', '#i-trash', '#i-x']);
+      .toEqual(['#i-star', '#i-thumbs-up', '#i-eye', '#i-bookmark-plus', '#i-globe', '#i-trash', '#i-x']);
   });
 
   it('点一颗键把分组、操作与这颗键交回壳', async () => {

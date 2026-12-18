@@ -25,12 +25,22 @@ import zhSettings from '../../../resources/locales/zh-CN/settings.json' with { t
 import zhServer from '../../../resources/locales/zh-CN/server.json' with { type: 'json' };
 import zhShell from '../../../resources/locales/zh-CN/shell.json' with { type: 'json' };
 
-export const INTERFACE_LANGUAGES = ['zh-CN', 'en'] as const;
+import koCatalog from '../../../resources/locales/ko/catalog.json' with { type: 'json' };
+import koCleanup from '../../../resources/locales/ko/cleanup.json' with { type: 'json' };
+import koFollow from '../../../resources/locales/ko/follow.json' with { type: 'json' };
+import koManage from '../../../resources/locales/ko/manage.json' with { type: 'json' };
+import koNavigation from '../../../resources/locales/ko/navigation.json' with { type: 'json' };
+import koOnboarding from '../../../resources/locales/ko/onboarding.json' with { type: 'json' };
+import koSettings from '../../../resources/locales/ko/settings.json' with { type: 'json' };
+import koServer from '../../../resources/locales/ko/server.json' with { type: 'json' };
+import koShell from '../../../resources/locales/ko/shell.json' with { type: 'json' };
+export const INTERFACE_LANGUAGES = ['zh-CN', 'en', 'ko'] as const;
 export type InterfaceLanguage = typeof INTERFACE_LANGUAGES[number];
 export const SOURCE_LANGUAGE: InterfaceLanguage = 'zh-CN';
 
 export const resources = {
   'zh-CN': { navigation: zhNavigation, shell: zhShell, settings: zhSettings, cleanup: zhCleanup, manage: zhManage, follow: zhFollow, catalog: zhCatalog, onboarding: zhOnboarding, server: zhServer },
+  ko: { navigation: koNavigation, shell: koShell, settings: koSettings, cleanup: koCleanup, manage: koManage, follow: koFollow, catalog: koCatalog, onboarding: koOnboarding, server: koServer },
   en: { navigation: enNavigation, shell: enShell, settings: enSettings, cleanup: enCleanup, manage: enManage, follow: enFollow, catalog: enCatalog, onboarding: enOnboarding, server: enServer },
 } as const;
 
@@ -38,7 +48,7 @@ export const resources = {
 export const INTERFACE_LANGUAGE_CHOICES = ['auto', ...INTERFACE_LANGUAGES] as const;
 export type InterfaceLanguageChoice = typeof INTERFACE_LANGUAGE_CHOICES[number];
 /** 语言名写成各自语言的自称，不随界面语言翻译：看不懂当前界面的人也要认得出自己那一项。 */
-export const LANGUAGE_SELF_NAMES: Record<InterfaceLanguage, string> = { 'zh-CN': '简体中文', en: 'English' }; // i18n-exempt: 语言名用各自语言的自称
+export const LANGUAGE_SELF_NAMES: Record<InterfaceLanguage, string> = { 'zh-CN': '简体中文', en: 'English', ko: '한국어' }; // i18n-exempt: 语言名用各自语言的自称
 /** 都对不上时用英文：既读不懂中文、也没有自己语言译文的人，英文比中文更可能读得懂。 */
 const UNMATCHED_LANGUAGE: InterfaceLanguage = 'en';
 
@@ -50,7 +60,7 @@ export const isInterfaceLanguageChoice = (value: unknown): value is InterfaceLan
 /** 一个语言标签对应哪种界面语言：中文的各种写法（zh、zh-TW、zh-Hant…）都给简体中文。 */
 export function matchInterfaceLanguage(tag: unknown): InterfaceLanguage | null {
   const primary = typeof tag === 'string' ? tag.trim().toLowerCase().split(/[-_]/)[0] : '';
-  return primary === 'zh' ? 'zh-CN' : primary === 'en' ? 'en' : null;
+  return primary === 'zh' ? 'zh-CN' : primary === 'en' ? 'en' : primary === 'ko' ? 'ko' : null;
 }
 
 /** 浏览器给出的语言，按用户的偏好顺序；最后是 Intl 的默认区域，它跟着浏览器界面或系统区域走。 */

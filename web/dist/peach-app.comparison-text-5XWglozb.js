@@ -1,12 +1,12 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "38bcd5f2-e032-4c63-85a0-4d920b37497e", e._sentryDebugIdIdentifier = "sentry-dbid-38bcd5f2-e032-4c63-85a0-4d920b37497e");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "ecc499dd-d331-4deb-ac0a-7dbca0d92e0c", e._sentryDebugIdIdentifier = "sentry-dbid-ecc499dd-d331-4deb-ac0a-7dbca0d92e0c");
 	} catch {}
 })();
-import { __toESM as e, require_jsx_runtime as t, require_react as n } from "./peach-app.js";
+import { __toESM as e, require_jsx_runtime as t, require_react as n, tagLabel as r } from "./peach-app.js";
 // node_modules/diff/libesm/diff/base.js
-var r = /* @__PURE__ */ e(n(), 1), i = class {
+var i = /* @__PURE__ */ e(n(), 1), a = class {
 	diff(e, t, n = {}) {
 		let r;
 		typeof n == "function" ? (r = n, n = {}) : "callback" in n && (r = n.callback);
@@ -134,41 +134,41 @@ var r = /* @__PURE__ */ e(n(), 1), i = class {
 		}
 		return r;
 	}
-}, a = new class extends i {}();
-function o(e, t, n) {
-	return a.diff(e, t, n);
+}, o = new class extends a {}();
+function s(e, t, n) {
+	return o.diff(e, t, n);
 }
 // node_modules/diff/libesm/util/string.js
-function s(e, t) {
+function c(e, t) {
 	let n = 0;
 	for (; n < e.length && n < t.length; n++) if (e[n] != t[n]) return e.slice(0, n);
 	return e.slice(0, n);
 }
-function c(e, t) {
+function l(e, t) {
 	let n;
 	if (!e || !t || e[e.length - 1] != t[t.length - 1]) return "";
 	for (n = 0; n < e.length && n < t.length; n++) if (e[e.length - (n + 1)] != t[t.length - (n + 1)]) return e.slice(-n);
 	return e.slice(-n);
 }
-function l(e, t, n) {
+function u(e, t, n) {
 	if (e.slice(0, t.length) != t) throw Error(`string ${JSON.stringify(e)} doesn't start with prefix ${JSON.stringify(t)}; this is a bug`);
 	return n + e.slice(t.length);
 }
-function u(e, t, n) {
+function d(e, t, n) {
 	if (!t) return e + n;
 	if (e.slice(-t.length) != t) throw Error(`string ${JSON.stringify(e)} doesn't end with suffix ${JSON.stringify(t)}; this is a bug`);
 	return e.slice(0, -t.length) + n;
-}
-function d(e, t) {
-	return l(e, t, "");
 }
 function f(e, t) {
 	return u(e, t, "");
 }
 function p(e, t) {
-	return t.slice(0, m(e, t));
+	return d(e, t, "");
 }
 function m(e, t) {
+	return t.slice(0, h(e, t));
+}
+function h(e, t) {
 	let n = 0;
 	e.length > t.length && (n = e.length - t.length);
 	let r = t.length;
@@ -186,7 +186,7 @@ function m(e, t) {
 	}
 	return a;
 }
-function h(e, t) {
+function g(e, t) {
 	let n = [];
 	for (let r of Array.from(t.segment(e))) {
 		let e = r.segment;
@@ -194,26 +194,26 @@ function h(e, t) {
 	}
 	return n;
 }
-function g(e, t) {
-	if (t) return v(e, t)[1];
+function _(e, t) {
+	if (t) return y(e, t)[1];
 	let n;
 	for (n = e.length - 1; n >= 0 && e[n].match(/\s/); n--);
 	return e.substring(n + 1);
 }
-function _(e, t) {
-	if (t) return v(e, t)[0];
+function v(e, t) {
+	if (t) return y(e, t)[0];
 	let n = e.match(/^\s*/);
 	return n ? n[0] : "";
 }
-function v(e, t) {
-	if (!t) return [_(e), g(e)];
+function y(e, t) {
+	if (!t) return [v(e), _(e)];
 	if (t.resolvedOptions().granularity != "word") throw Error("The segmenter passed must have a granularity of \"word\"");
-	let n = h(e, t), r = n[0], i = n[n.length - 1];
+	let n = g(e, t), r = n[0], i = n[n.length - 1];
 	return [/\s/.test(r) ? r : "", /\s/.test(i) ? i : ""];
 }
 // node_modules/diff/libesm/diff/word.js
-var y = "a-zA-Z0-9_\\u{AD}\\u{C0}-\\u{D6}\\u{D8}-\\u{F6}\\u{F8}-\\u{2C6}\\u{2C8}-\\u{2D7}\\u{2DE}-\\u{2FF}\\u{1E00}-\\u{1EFF}", b = RegExp(`[${y}]+|\\s+|[^${y}]`, "ug");
-new class extends i {
+var b = "a-zA-Z0-9_\\u{AD}\\u{C0}-\\u{D6}\\u{D8}-\\u{F6}\\u{F8}-\\u{2C6}\\u{2C8}-\\u{2D7}\\u{2DE}-\\u{2FF}\\u{1E00}-\\u{1EFF}", x = RegExp(`[${b}]+|\\s+|[^${b}]`, "ug");
+new class extends a {
 	equals(e, t, n) {
 		return n.ignoreCase && (e = e.toLowerCase(), t = t.toLowerCase()), e.trim() === t.trim();
 	}
@@ -222,8 +222,8 @@ new class extends i {
 		if (t.intlSegmenter) {
 			let r = t.intlSegmenter;
 			if (r.resolvedOptions().granularity != "word") throw Error("The segmenter passed must have a granularity of \"word\"");
-			n = h(e, r);
-		} else n = e.match(b) || [];
+			n = g(e, r);
+		} else n = e.match(x) || [];
 		let r = [], i = null;
 		return n.forEach((e) => {
 			/\s/.test(e) ? i == null ? r.push(e) : r.push(r.pop() + e) : i != null && /\s/.test(i) ? r[r.length - 1] == i ? r.push(r.pop() + e) : r.push(i + e) : r.push(e), i = e;
@@ -236,57 +236,57 @@ new class extends i {
 		if (!e || t.oneChangePerToken) return e;
 		let n = null, r = null, i = null;
 		return e.forEach((e) => {
-			e.added ? r = e : e.removed ? i = e : ((r || i) && x(n, i, r, e, t.intlSegmenter), n = e, r = null, i = null);
-		}), (r || i) && x(n, i, r, null, t.intlSegmenter), e;
+			e.added ? r = e : e.removed ? i = e : ((r || i) && S(n, i, r, e, t.intlSegmenter), n = e, r = null, i = null);
+		}), (r || i) && S(n, i, r, null, t.intlSegmenter), e;
 	}
 }();
-function x(e, t, n, r, i) {
+function S(e, t, n, r, i) {
 	if (t && n) {
-		let [a, o] = v(t.value, i), [p, m] = v(n.value, i);
+		let [a, o] = y(t.value, i), [s, m] = y(n.value, i);
 		if (e) {
-			let r = s(a, p);
-			e.value = u(e.value, p, r), t.value = d(t.value, r), n.value = d(n.value, r);
+			let r = c(a, s);
+			e.value = d(e.value, s, r), t.value = f(t.value, r), n.value = f(n.value, r);
 		}
 		if (r) {
-			let e = c(o, m);
-			r.value = l(r.value, m, e), t.value = f(t.value, e), n.value = f(n.value, e);
+			let e = l(o, m);
+			r.value = u(r.value, m, e), t.value = p(t.value, e), n.value = p(n.value, e);
 		}
 	} else if (n) {
 		if (e) {
-			let e = _(n.value, i);
+			let e = v(n.value, i);
 			n.value = n.value.substring(e.length);
 		}
 		if (r) {
-			let e = _(r.value, i);
+			let e = v(r.value, i);
 			r.value = r.value.substring(e.length);
 		}
 	} else if (e && r) {
-		let n = _(r.value, i), [a, o] = v(t.value, i), p = s(n, a);
-		t.value = d(t.value, p);
-		let m = c(d(n, p), o);
-		t.value = f(t.value, m), r.value = l(r.value, n, m), e.value = u(e.value, n, n.slice(0, n.length - m.length));
+		let n = v(r.value, i), [a, o] = y(t.value, i), s = c(n, a);
+		t.value = f(t.value, s);
+		let m = l(f(n, s), o);
+		t.value = p(t.value, m), r.value = u(r.value, n, m), e.value = d(e.value, n, n.slice(0, n.length - m.length));
 	} else if (r) {
-		let e = _(r.value, i), n = p(g(t.value, i), e);
-		t.value = f(t.value, n);
+		let e = v(r.value, i), n = m(_(t.value, i), e);
+		t.value = p(t.value, n);
 	} else if (e) {
-		let n = p(g(e.value, i), _(t.value, i));
-		t.value = d(t.value, n);
+		let n = m(_(e.value, i), v(t.value, i));
+		t.value = f(t.value, n);
 	}
 }
-new class extends i {
+new class extends a {
 	tokenize(e) {
-		let t = RegExp(`(\\r?\\n)|[${y}]+|[^\\S\\n\\r]+|[^${y}]`, "ug");
+		let t = RegExp(`(\\r?\\n)|[${b}]+|[^\\S\\n\\r]+|[^${b}]`, "ug");
 		return e.match(t) || [];
 	}
-}(), new class extends i {
+}(), new class extends a {
 	constructor() {
-		super(...arguments), this.tokenize = S;
+		super(...arguments), this.tokenize = C;
 	}
 	equals(e, t, n) {
 		return n.ignoreWhitespace ? (n.newlineIsToken && e.includes("\n") || (e = e.trim()), n.newlineIsToken && t.includes("\n") || (t = t.trim())) : n.ignoreNewlineAtEof && !n.newlineIsToken && (e.endsWith("\n") && (e = e.slice(0, -1)), t.endsWith("\n") && (t = t.slice(0, -1))), super.equals(e, t, n);
 	}
 }();
-function S(e, t) {
+function C(e, t) {
 	t.stripTrailingCr && (e = e.replace(/\r\n/g, "\n"));
 	let n = [], r = e.split(/(\n|\r\n)/);
 	r[r.length - 1] || r.pop();
@@ -297,10 +297,10 @@ function S(e, t) {
 	return n;
 }
 // node_modules/diff/libesm/diff/sentence.js
-function C(e) {
+function w(e) {
 	return e == "." || e == "!" || e == "?";
 }
-new class extends i {
+new class extends a {
 	tokenize(e) {
 		let t = [], n = 0;
 		for (let r = 0; r < e.length; r++) {
@@ -308,39 +308,39 @@ new class extends i {
 				t.push(e.slice(n));
 				break;
 			}
-			if (C(e[r]) && e[r + 1].match(/\s/)) {
+			if (w(e[r]) && e[r + 1].match(/\s/)) {
 				for (t.push(e.slice(n, r + 1)), r = n = r + 1; e[r + 1]?.match(/\s/);) r++;
 				t.push(e.slice(n, r + 1)), n = r + 1;
 			}
 		}
 		return t;
 	}
-}(), new class extends i {
+}(), new class extends a {
 	tokenize(e) {
 		return e.split(/([{}:;,]|\s+)/);
 	}
-}(), new class extends i {
+}(), new class extends a {
 	constructor() {
-		super(...arguments), this.tokenize = S;
+		super(...arguments), this.tokenize = C;
 	}
 	get useLongestToken() {
 		return !0;
 	}
 	castInput(e, t) {
 		let { undefinedReplacement: n, stringifyReplacer: r = (e, t) => t === void 0 ? n : t } = t;
-		return typeof e == "string" ? e : JSON.stringify(w(e, null, null, r), null, "  ");
+		return typeof e == "string" ? e : JSON.stringify(T(e, null, null, r), null, "  ");
 	}
 	equals(e, t, n) {
 		return super.equals(e.replace(/,([\r\n])/g, "$1"), t.replace(/,([\r\n])/g, "$1"), n);
 	}
 }();
-function w(e, t, n, r, i) {
+function T(e, t, n, r, i) {
 	t ||= [], n ||= [], r && (e = r(i === void 0 ? "" : i, e));
 	let a = 0;
 	for (; a < t.length; a += 1) if (t[a] === e) return n[a];
 	let o;
 	if (Object.prototype.toString.call(e) === "[object Array]") {
-		for (t.push(e), o = Array(e.length), n.push(o), a = 0; a < e.length; a += 1) o[a] = w(e[a], t, n, r, String(a));
+		for (t.push(e), o = Array(e.length), n.push(o), a = 0; a < e.length; a += 1) o[a] = T(e[a], t, n, r, String(a));
 		return t.pop(), n.pop(), o;
 	}
 	if (e && e.toJSON && (e = e.toJSON()), typeof e == "object" && e) {
@@ -349,12 +349,12 @@ function w(e, t, n, r, i) {
 		for (s in e)
  /* istanbul ignore else */
 		Object.prototype.hasOwnProperty.call(e, s) && i.push(s);
-		for (i.sort(), a = 0; a < i.length; a += 1) s = i[a], o[s] = w(e[s], t, n, r, s);
+		for (i.sort(), a = 0; a < i.length; a += 1) s = i[a], o[s] = T(e[s], t, n, r, s);
 		t.pop(), n.pop();
 	} else o = e;
 	return o;
 }
-new class extends i {
+new class extends a {
 	tokenize(e) {
 		return e.slice();
 	}
@@ -366,18 +366,18 @@ new class extends i {
 	}
 }();
 // src/react/review/comparison-text.tsx
-var T = t();
-function E({ value: e, reference: t }) {
-	let n = (0, r.useMemo)(() => t ? o(t, e).filter((e) => !e.removed) : [{
-		value: e,
+var E = t(), D = (e) => e.split("、").map(r).join("、");
+function O({ value: e, reference: t = "", field: n }) {
+	let r = n === "tags" ? D(e) : e, a = n === "tags" ? D(t) : t, o = (0, i.useMemo)(() => a ? s(a, r).filter((e) => !e.removed) : [{
+		value: r,
 		added: !1
-	}], [e, t]);
-	return /* @__PURE__ */ (0, T.jsx)(T.Fragment, { children: n.map((e, t) => e.added ? /* @__PURE__ */ (0, T.jsx)("mark", {
+	}], [r, a]);
+	return /* @__PURE__ */ (0, E.jsx)(E.Fragment, { children: o.map((e, t) => e.added ? /* @__PURE__ */ (0, E.jsx)("mark", {
 		"data-review-difference": "",
 		className: "rounded-sm bg-status-yellow-background text-status-yellow-text",
 		children: e.value
-	}, t) : /* @__PURE__ */ (0, T.jsx)("span", { children: e.value }, t)) });
+	}, t) : /* @__PURE__ */ (0, E.jsx)("span", { children: e.value }, t)) });
 }
-export { E as ComparisonText };
+export { O as ComparisonText };
 
-//# debugId=38bcd5f2-e032-4c63-85a0-4d920b37497e
+//# debugId=ecc499dd-d331-4deb-ac0a-7dbca0d92e0c

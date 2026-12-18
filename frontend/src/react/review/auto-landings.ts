@@ -5,6 +5,7 @@
 import { apiGet, apiSend } from '../../api';
 import { localTime } from '../time';
 import { serverLabel } from '../../core/server-text';
+import { tagLabel } from '../../core/tags';
 import { joinList, quoted, t } from '../../i18n';
 
 export const AUTO_LANDINGS_URL = '/api/review/auto-landings';
@@ -89,7 +90,7 @@ const shown = (value: string) => (value ? quoted(value) : t('manage:autoLandings
 
 /** 这一条写下了什么：覆盖是新值，并集是补上的标签。 */
 export const writtenText = (item: AutoLandingWrite) =>
-  item.tags.length ? joinList(item.tags) : item.value;
+  item.tags.length ? joinList(item.tags.map(tagLabel)) : item.value;
 
 /** 写入前的样子：覆盖写原值，并集写「只增不删」。 */
 export const previousText = (item: AutoLandingWrite) => item.tags.length
@@ -100,7 +101,7 @@ export const previousText = (item: AutoLandingWrite) => item.tags.length
 export function previewLines(preview: AutoLandingPreview): string[] {
   return [
     ...preview.restores.map((row) => t('manage:autoLandings.previewRestore', { video: workLabel(row), field: fieldName(row), current: shown(row.current), previous: shown(row.previous) })),
-    ...preview.tags.map((row) => t('manage:autoLandings.previewRemoveTag', { video: workLabel(row), tag: row.tag })),
+    ...preview.tags.map((row) => t('manage:autoLandings.previewRemoveTag', { video: workLabel(row), tag: tagLabel(row.tag) })),
     ...preview.changed.map((row) => row.gone
       ? t('manage:autoLandings.previewGone', { video: workLabel(row), field: fieldName(row) })
       : t('manage:autoLandings.previewEdited', { video: workLabel(row), field: fieldName(row) })),

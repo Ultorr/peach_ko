@@ -156,7 +156,7 @@ function ChooseWork({ task, library, target, language, metadata, profile }: {
         if (!id) return null;
         return task === 'metadata' ? <MetadataAction id={id} suggestion={metadata} /> :
           <LibraryAIPanel id={id} code={work.code} cover={work.has_cover ? coverUrl(work, 2) : ''}
-            initialTask={task} initialLanguage={language ?? interfaceLanguage} inlineLabel={t('catalog:aiLibrary.' + task)}
+            initialTask={task} initialLanguage={language ?? (interfaceLanguage === 'ko' ? 'en' : interfaceLanguage)} inlineLabel={t('catalog:aiLibrary.' + task)}
             onSaved={() => refresh(id)} />;
       }} />
     </AssistantResponse> : null}

@@ -22,6 +22,7 @@ import { busyProps } from '../settings/use-action';
 import { CandidateChoices, PendingGenres } from './candidate-form';
 import { ComparisonText } from './comparison-text';
 import { AssetPicker, EntityHead, IdentityEvidence, OriginAsset, SourceImage } from './review-evidence';
+import { tagLabel } from '../../core/tags';
 import type { DecisionStatus, ReviewCategory, ReviewQueue, ReviewRow, RowChoice } from './review';
 import { REVIEW_DECISION_LABELS } from './review';
 import {
@@ -234,7 +235,7 @@ export function ReviewCard(props: ReviewCardProps) {
             </div>
             <p className="text-body-2-regular text-text-primary wrap-anywhere">
               {row.current_value === undefined ? evidence : row.current_value
-                ? <ComparisonText value={row.current_value}
+                ? <ComparisonText field={row.field} value={row.current_value}
                     reference={(row.candidates?.find(candidate => candidate.candidate_key === choice.candidateKey)
                       || row.candidates?.[0])?.display_value} />
                 : t('manage:reviewCard.noMetadata')}
@@ -246,7 +247,7 @@ export function ReviewCard(props: ReviewCardProps) {
           {tags.length || category === 'creator_tags' ? (
             <div className="flex flex-wrap gap-1">
               {tags.length
-                ? tags.map((tag) => <Chip key={tag} variant="caption" color="soft">{tag}</Chip>)
+                ? tags.map((tag) => <Chip key={tag} variant="caption" color="soft">{tagLabel(tag)}</Chip>)
                 : <small className="text-body-2-regular text-text-secondary">{t('manage:reviewCard.noPendingTags')}</small>}
             </div>
           ) : null}

@@ -42,7 +42,7 @@ export function LibraryAIPanel({ id, code, cover, onSaved, initialTask = 'transl
   const autoRequested = useRef(false);
   const client = useQueryClient();
   const [task, setTask] = useState<AssetTask>(initialTask);
-  const [language, setLanguage] = useState<Language>(initialLanguage ?? (interfaceLanguage === 'en' ? 'en' : 'zh-TW'));
+  const [language, setLanguage] = useState<Language>(initialLanguage ?? (interfaceLanguage === 'zh-CN' ? 'zh-TW' : 'en'));
   const [image, setImage] = useState('timeline');
   const [candidate, setCandidate] = useState<Candidate | null>(null);
   const [translation, setTranslation] = useState<{ title: string; summary: string } | null>(null);

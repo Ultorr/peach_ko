@@ -60,6 +60,7 @@ export function CatalogListPage(props: CatalogGridProps & {
   const contextProps = (item: MediaItem) => ({ item, actions: props.actions, selected: props.selected.has(item.id),
     onOpen: props.filters?.state === 'trash' ? props.actions.openResource : props.actions.open });
   const preferences = useCatalogTablePreferences();
+  const rangeSelection = useRef(false);
   const tableTop = useRef<HTMLDivElement>(null);
   const filterHost = props.mode === 'entity' ? '#index' : props.filters?.state === 'trash' ? '#trashFilter' : '#catalogFilter';
   const tints = useLibraryTints();
@@ -123,9 +124,9 @@ export function CatalogListPage(props: CatalogGridProps & {
     /* 列的先后照 `catalogColumns`，与骨架、「显示列」里的顺序同一份。 */
     return helper.columns([
       helper.display({ id: 'select', header: ({ table }) => <TableSelectionHeader table={table} label={t('catalog:catalogList.selectAllOnPage')} disabled={result.isPlaceholderData} />,
-      cell: ({ row }) => <Checkbox data-table-selection="" slot={null} aria-label={t('catalog:catalogList.selectRow', { name: props.helpers.displayName(row.original, row.original.name || '') })}
+      cell: ({ row }) => <span onPointerDownCapture={e => {rangeSelection.current=e.shiftKey}} onKeyDownCapture={e => {rangeSelection.current=e.shiftKey}}><Checkbox data-table-selection="" slot={null} aria-label={t('catalog:catalogList.selectRow', { name: props.helpers.displayName(row.original, row.original.name || '') })}
         isDisabled={result.isPlaceholderData}
-        isSelected={row.getIsSelected()} onChange={on => row.toggleSelected(on)} /> }),
+        isSelected={row.getIsSelected()} onChange={() => props.actions.toggleSelection(row.original.id, rangeSelection.current)} /></span> }),
       helper.accessor(item => item.name || '', { id: 'name', header: t('catalog:shared.video'), enableSorting: true,
         cell: ({ row }) => <ListIdentity item={row.original} helpers={props.helpers} javImage={props.layout.javImage}
           disabled={result.isPlaceholderData} watchArtwork={artworkWindow} onOpen={event => {
@@ -233,7 +234,7 @@ export function CatalogListPage(props: CatalogGridProps & {
         </div>
     </TableToolbar>
     {result.isError ? <RetryNote message={requestErrorMessage(result.error)} onRetry={() => void result.refetch()} /> : null}
-    <DataTableFrame ref={tableTop} follow preferences={preferences} onRowClick={props.selectMode ? id => { if (!result.isPlaceholderData) props.actions.toggleSelection(Number(id), false) } : undefined}
+    <DataTableFrame ref={tableTop} follow preferences={preferences} onRowClick={props.selectMode ? (id,event) => { if (!result.isPlaceholderData) props.actions.toggleSelection(Number(id), event.shiftKey) } : undefined}
       rectangleSelecting={props.selectMode} onRectangle={!result.isPlaceholderData && items.length > 0 && props.actions.selectCardRectangle
         ? (keys, add) => props.actions.selectCardRectangle?.(keys.map(Number), add) : undefined}>
       <Table aria-label={t('catalog:catalogList.listLabel')}
@@ -267,7 +268,7 @@ export function CatalogListPage(props: CatalogGridProps & {
               <span dangerouslySetInnerHTML={{ __html: catalogListSkeletonCellHtml(header.id) }} />
             </TableCell>)}
             <TableCell data-table-space="" />
-          </TableRow>) : table.getRowModel().rows.map(row => <TableRow key={row.id} id={row.id} data-catalog-row="" data-id={row.original.id}
+          </TableRow>) : table.getRowModel().rows.map(row => <TableRow key={row.id} id={row.id} data-catalog-row="" data-medium={row.original.medium || "video"} data-id={row.original.id}
             data-guide-video={(!row.original.medium || row.original.medium === 'video') && row.original.location !== 'online' && !String(row.original.name || '').toLowerCase().endsWith('.iso') ? '' : undefined}
             data-library={tints.get(row.original.library_id || '')?.color ? row.original.library_id : undefined}
             data-board-selected={row.getIsSelected() || undefined}

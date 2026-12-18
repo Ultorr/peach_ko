@@ -238,7 +238,9 @@
     "disconnect": "Remove API key",
     "saved": "AI service settings saved",
     "modelListed": "Read model {{model}} from the catalog.",
-    "recheck": "Check model again"
+    "recheck": "Check model again",
+    "apiKeyLabel": "API Key",
+    "tokenMetric": "Token"
   },
   "seedSharing": {
     "title": "Public metadata contributions",
@@ -1086,6 +1088,11 @@
     "waiting": "Waiting to send",
     "waitingData": "Waiting for data",
     "waitingDataHelp": "Waiting for collection or preference data to analyze."
+  },
+  "mediaSourceNames": {
+    "local": "Local disk",
+    "guangya": "Guangya Cloud",
+    "mounted": "Other mounted cloud drives"
   },
   "mediaLibraries": {
     "addAnother": "Add as another directory",

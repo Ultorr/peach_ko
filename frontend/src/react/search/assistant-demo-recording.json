@@ -126,6 +126,69 @@
           "evidence": "IDPC032 is number 197 with 橘春花; IPZZ893 is number 193 with 白石るな."
         }
       ]
+    },
+    "ko": {
+      "translation": {
+        "title": "FIRST IMPRESSION 184 — 세계 무대에서 활약한 키 178cm의 북유럽 모델 아마네 미셸, 일본 AV 데뷔!",
+        "summary": "노르웨이 출신으로 키 178cm에 긴 다리와 흰 피부가 돋보이는 국제 모델의 일본 AV 데뷔작입니다."
+      },
+      "tags": [
+        {
+          "label": "국제 모델",
+          "evidence": "제목에 해외 모델로 세계 무대에서 활동했다고 적혀 있습니다."
+        },
+        {
+          "label": "큰 키",
+          "evidence": "제목에 키가 178cm이고 다리가 길다고 적혀 있습니다."
+        }
+      ],
+      "vision": [
+        {
+          "label": "체크무늬 원피스",
+          "evidence": "표지 인물이 청회색 체크무늬 원피스를 입고 있습니다."
+        },
+        {
+          "label": "표지 문구 배치",
+          "evidence": "상단에 일본어 제목이 크게 표시되고 아래에 이름과 시리즈 번호가 있습니다."
+        }
+      ],
+      "metadata": [
+        {
+          "field": "code",
+          "before": "IPZZ690",
+          "after": "IPZZ-690",
+          "evidence": "DVD 품번은 IPZZ690이며 Peach에서는 IPZZ-690으로 표시합니다."
+        },
+        {
+          "field": "releaseDate",
+          "before": "",
+          "after": "2025-08-12",
+          "evidence": "공식 상세 페이지의 DVD 출시일은 2025-08-12입니다."
+        },
+        {
+          "field": "duration",
+          "before": "",
+          "after": "150분",
+          "evidence": "공식 상세 페이지의 DVD 재생 시간은 150분입니다."
+        }
+      ],
+      "organize": [
+        {
+          "id": "IPZZ-690",
+          "decision": "공식 검색 결과와 상세 페이지를 같은 출시작의 두 출처로 연결합니다. 둘 다 사용자 파일이 아닙니다.",
+          "evidence": "IPZZ690 검색 결과가 IPZZ-690 상세 페이지로 연결됩니다."
+        },
+        {
+          "id": "IPZZ-893",
+          "decision": "DVD와 블루레이를 같은 작품으로 묶되 형식은 구분하고 동일 파일로 간주하지 않습니다.",
+          "evidence": "공식 페이지에서 두 형식 모두 재생 시간이 170분입니다."
+        },
+        {
+          "id": "IDPC-032",
+          "decision": "같은 시리즈라는 이유만으로 IPZZ-893과 병합하지 않습니다.",
+          "evidence": "IDPC032는 橘春花의 197편이고 IPZZ893은 白石るな의 193편입니다."
+        }
+      ]
     }
   }
 }

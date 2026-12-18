@@ -14,7 +14,7 @@ export type BatchContext = 'catalog' | 'trash' | 'junk' | 'follow';
 
 /** 一颗键回到壳的哪条流程：`batch` 走 `/api/batch`，`region` 是判定产地的弹层，`follow` 写关注条目，
  *  `junk` 是垃圾文件的判定，`clear` 退出多选。 */
-export type BatchGroup = 'batch' | 'region' | 'follow' | 'junk' | 'clear';
+export type BatchGroup = 'batch' | 'rating' | 'region' | 'follow' | 'junk' | 'clear';
 
 /** 确认弹窗：标题与按钮同一个动词，正文写范围与做什么；能否撤销那一句由 `reversal` 补。 */
 export interface BatchConfirm {
@@ -93,6 +93,8 @@ export function batchActions(context: BatchContext, junkDismissed = false): Batc
       ];
     default:
       return [
+        { group: 'rating', operation: 'rating', label: t('manage:bulkRating.action'), glyph: 'star', reversal: 'irreversible',
+          confirm: confirm(t('shell:bulkRating.title'), 'shell:bulkRating.description') },
         { group: 'batch', operation: 'like', label: t('manage:shared.like'), glyph: 'thumbs-up', reversal: 'undo',
           confirm: confirm(t('shell:batchCatalog.likeSelected'), 'shell:batchCatalog.confirmLike') },
         { group: 'batch', operation: 'seen', label: t('manage:batchDock.seen'), glyph: 'eye', reversal: 'undo',

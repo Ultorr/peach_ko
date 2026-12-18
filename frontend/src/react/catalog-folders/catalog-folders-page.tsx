@@ -1,4 +1,5 @@
-import { useContext, useDeferredValue, useEffect, useId, useLayoutEffect, useState, type ReactNode } from 'react';
+import { folderVideoIds } from '../../bulk-rating';
+import { useContext, useDeferredValue, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useInRouterContext, useLocation } from 'react-router';
 import { useQueries, useQuery } from '@tanstack/react-query';
@@ -69,6 +70,26 @@ export function CatalogFolders({ treeTarget, headerTarget, enabled = true }: {
   const query = useQuery({ ...folderQuery(scope, key), enabled: active });
   const [drawer, setDrawer] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [selecting, setSelecting] = useState(false);
+  const [selectionError, setSelectionError] = useState('');
+  const selectionRequest = useRef<AbortController | null>(null);
+  useEffect(() => {
+    setSelecting(false); setSelectionError('');
+    return () => { selectionRequest.current?.abort() };
+  }, [address.key, address.search]);
+  const selectFolder = async () => {
+    if (selecting) return;
+    const controller = new AbortController(); selectionRequest.current = controller;
+    setSelecting(true); setSelectionError('');
+    try {
+      const ids = await folderVideoIds(key, params.get('folder_recursive') !== '0', controller.signal);
+      if (controller.signal.aborted) return;
+      actions?.catalog?.selectItems?.(ids);
+      if (!ids.length) setSelectionError(t('shell:bulkRating.emptyFolder'));
+    } catch (error) {
+      if (!controller.signal.aborted) setSelectionError(errorMessage(error));
+    } finally { if (!controller.signal.aborted) setSelecting(false) }
+  };
   const treeHost = treeTarget ?? document.getElementById('catalogFoldersTree');
   const headerHost = headerTarget ?? document.getElementById('catalogFolderHeader');
   useLayoutEffect(() => {
@@ -108,8 +129,10 @@ export function CatalogFolders({ treeTarget, headerTarget, enabled = true }: {
       {data?.selected ? <div className="folder-scope-row">
         <Checkbox size="sm" isSelected={params.get('folder_recursive') !== '0'}
           onChange={on => actions.navigate(folderHref(address, { folder_recursive: on ? null : '0' }))}>{t('catalog:catalogFolders.includeSubfolders')}</Checkbox>
+        <Button data-folder-select="" variant="secondary" size="small" disabled={selecting} onClick={() => { void selectFolder() }}>{t('shell:bulkRating.selectFolder')}</Button>
         <span className="text-caption-1-regular text-text-tertiary">{data.rule ? `${PURPOSES[data.rule.purpose]}${data.rule.name ? ` · ${data.rule.name}` : ''}` : t('catalog:folderRule.purposeCategory')}</span>
       </div> : null}
+      {selectionError ? <Note tone="error">{selectionError}</Note> : null}
       {query.isPending ? <div data-skeleton="" aria-busy="true" aria-label={t('catalog:catalogFolders.loading')} className="folder-children">{Array.from({ length: 6 }, (_, i) => <span key={i} className="skeleton-sheen h-8 w-28 rounded-lg" />)}</div> : null}
       {data?.children.length ? <FolderChildren key={key} nodes={data.children} go={go} /> : null}
     </div>, headerHost)}

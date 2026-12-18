@@ -25,9 +25,17 @@ import { t } from '../i18n';
 import { queryClient } from '../react/query';
 import { batchAction } from '../react/batch-dock/batch-dock-api';
 import { confirmBody } from '../react/components/bulk-action';
+import { saveVideoRatings } from '../bulk-rating';
+import { errorMessage } from '../api';
+import { openBatchRatingDialog } from '../react/batch-dock/batch-rating-dialog';
+const selectedVideos = new Set();
 export const selectionState = { batchDockProps: undefined, trashCount: undefined, currentSelectSurface: undefined, REGION_CHOICES: undefined, BATCH_RUNNERS: undefined, coverRecheck: undefined };
 
 export function paintSelection(){
+  for(const known of selectedVideos)if(!selected.has(known))selectedVideos.delete(known);
+  document.querySelectorAll('[data-media-card][data-medium="video"],[data-catalog-row][data-medium="video"]').forEach(card=>{
+    const videoId=Number(card.dataset.id);if(selected.has(videoId))selectedVideos.add(videoId);
+  });
   // 卡片网格、垃圾队列与关注页的选中态归 React：每次推一份新的集合，卡片按引用比较才看得出变了。
   pushGridPage({selected:new Set(selected),selectMode});
   pushEntityPage({selected:new Set(selected),followSelected:new Set(followSelected),selectMode});
@@ -181,6 +189,26 @@ export function mountBatchDock(){
     .then(dock=>{dock.render(selectionState.batchDockProps);preferencesState.syncGlassOptics()}).catch(()=>{});
 }
 
+export function selectCatalogItems(ids){
+  selected.clear();selectedVideos.clear();
+  ids.forEach(id=>{selected.add(id);selectedVideos.add(id)});
+  writeShell({lastSelectedId:null});
+  setSelectMode(ids.length>0);
+}
+export async function pickBatchRating(){
+  const ids=[...selected];if(!ids.length)return;
+  const videos=new Set(selectedVideos),completed=new Set(),skipped=new Set();
+  const {confirmed}=await openBatchRatingDialog(ids.length,async(value,progress)=>{
+    try {await saveVideoRatings(ids,value,videos,completed,skipped,()=>progress(completed.size,skipped.size))}
+    catch(error){throw new Error(t('shell:bulkRating.failed',{done:completed.size,remaining:ids.length-completed.size-skipped.size,error:errorMessage(error)}))}
+  });
+  if(!completed.size&&!skipped.size)return;
+  for(const id of [...completed,...skipped]){selected.delete(id);selectedVideos.delete(id)}
+  setSelectMode(true);
+  if(completed.size)await reloadAfterWrite();
+  receiptsState.actionReceipt(t(confirmed?'shell:bulkRating.finished':'shell:bulkRating.partial',{count:completed.size})+
+    (skipped.size?' '+t('shell:bulkRating.skipped',{count:skipped.size}):''));
+}
 export function installSelection11() {
 selectionState.batchDockProps = {count:0,context:'catalog',junkDismissed:false};
 selectionState.trashCount = null;
@@ -198,7 +226,7 @@ applicationEffects.listen(window, ENTER_SELECTION_EVENT, ()=>{
 $('#selectMode').disabled=false;
 selectionState.REGION_CHOICES = [['jp',t('shell:region.japan')],['kr',t('shell:region.korea')],['cn',t('shell:region.china')],['west',t('shell:region.western')],
   ['other',t('shell:region.other')],['none',t('shell:region.clear')]];
-selectionState.BATCH_RUNNERS = {batch:runCatalogBatch,region:pickBatchRegion,follow:runFollowBatch,junk:runJunkBatch,
+selectionState.BATCH_RUNNERS = {rating:pickBatchRating,batch:runCatalogBatch,region:pickBatchRegion,follow:runFollowBatch,junk:runJunkBatch,
   clear:()=>setSelectMode(false,true)};
 applicationEffects.handler($('#density'), 'onclick', ()=>{if(photoViewActive()){
     setPhotoSize(photoSize()==='big'?'small':'big');return}

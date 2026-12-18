@@ -1191,5 +1191,25 @@
   "bulkAction": {
     "canUndo": " You can undo this in the completion notification.",
     "cannotUndo": " This can't be undone."
+  },
+  "bulkRating": {
+    "title": "Set ratings in bulk",
+    "description": "Apply a rating to videos among the {{count, number}} selected items, replacing existing ratings.",
+    "legend": "Choose a rating",
+    "stars": "{{count, number}} stars",
+    "clear": "Clear rating",
+    "apply": "Apply rating",
+    "choose": "Choose a rating.",
+    "progressLabel": "Rating save progress",
+    "progress": "Saved {{done, number}} / {{total, number}} items. Keep this tab open until saving finishes.",
+    "skipped": "Skipped {{count, number}} non-video items.",
+    "failed": "Saved {{done, number}} items; {{remaining, number}} remain. {{error}} Apply again to continue.",
+    "finished": "Updated ratings for {{count, number}} videos.",
+    "partial": "Partially completed: updated {{count, number}} videos.",
+    "chooseFolder": "Choose a folder first.",
+    "folderChanged": "The folder changed. Select its videos again.",
+    "invalidScore": "Choose 1–5 stars or clear the rating.",
+    "selectFolder": "Select all videos in folder",
+    "emptyFolder": "There are no videos to select in this folder."
   }
 }

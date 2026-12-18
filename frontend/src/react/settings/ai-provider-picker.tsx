@@ -17,7 +17,7 @@ export function groupAIProviders<T extends Provider>(connections: T[]) {
   return [...providers.values()];
 }
 
-export const aiMethodLabel = (id: string) => id === 'openai-oauth' ? t('settings:aiLibrary.oauthTitle') : 'API Key';
+export const aiMethodLabel = (id: string) => id === 'openai-oauth' ? t('settings:aiLibrary.oauthTitle') : t('settings:aiLibrary.apiKeyLabel');
 
 export function AIProviderPicker({ connections, value, onChange, label, disabled, firstChoice }: {
   connections: Provider[];

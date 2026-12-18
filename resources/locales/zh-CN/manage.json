@@ -1,4 +1,5 @@
 {
+  "bulkRating": { "action": "设置评分" },
   "amaneRuntime": {
     "builtInSites": "内置站点",
     "checkUpstream": "检查上游版本",
@@ -545,6 +546,7 @@
     "poster": "海报",
     "screenshots": "截图",
     "sourceEvidence": "来源依据",
+    "sourceOriginal": "原文",
     "sourceFor": "{{field}}的来源",
     "sourceRuntime": "来源时长",
     "tagFor": "「{{genre}}」收录成的中文标签",
@@ -553,7 +555,8 @@
     "thisSource": "该来源",
     "trailer": "预告片",
     "unmappedGenres": "未收录 genre",
-    "unmappedGenresCount": "未收录 genre · {{count, number}}"
+    "unmappedGenresCount": "未收录 genre · {{count, number}}",
+    "label": "厂牌"
   },
   "reviewCard": {
     "candidateSources": "候选来源",
